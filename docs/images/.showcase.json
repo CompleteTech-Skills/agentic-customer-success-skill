@@ -26,10 +26,10 @@
   "missing": [],
   "outputs": {
    "README.md": {
-    "sha256": "f01a23ff5183d5c77521d2ed13bdc99bc1728ab87d8b3857d4478d0dfa2bae73"
+    "sha256": "8dcfb41c534ba2a2d00f75b6987f7ed6047032d78890efea62418850ebe8284f"
    },
-   "assets/examples/example.webp": {
-    "sha256": "63e9fc6f4bc888f17b878ab74817b4bb41dee4a2bb816ce6f844e37dac478e82"
+   "assets/examples/example.png": {
+    "sha256": "da63adc389d1b7cfb06e22a13f08d7090343065c4c48258b2af2c4630ab80124"
    },
    "docs/images/banner.png": {
     "sha256": "a8bfdae05bf13e413616fc6376363e784485a55c04cef6d99946c2f39a007ad1"
@@ -122,17 +122,17 @@
  "provenance": {
   "fingerprint": "c14ef64f5651178a7d7501a0c2c06be21131bf97f9003022508b5b9af77de540",
   "first_run_at": "2026-12-01T07:47:32Z",
-  "last_changed_at": "2026-12-01T07:47:32Z",
-  "last_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-03T02:11:18Z",
+  "last_run_at": "2026-12-03T02:11:18Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 1,
+  "run_count": 2,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",
   "standard": "ct-std-v1",
   "surfaces": [
    "README.md",
-   "assets/examples/example.webp",
+   "assets/examples/example.png",
    "docs/images/banner.png",
    "docs/images/card.svg"
   ],
