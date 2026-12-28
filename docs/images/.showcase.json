@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC customer success PDFs (account profiles, health scorecards, QBRs, renewal and expansion briefs).",
+   "icon_sha256": "7769fbbe5aafcf5ba722ac0d26bfbc41fe77e510dca5f2dc3cda6ff0d0bd1b8e",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "bf9d225819effe00672545066fb403a2ce5c2e7e8d9c6ed44f62d87c35abc469",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-customer-success-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "customer-success",
+    "pdf-generator",
+    "renewal"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "daefe94a26724c6da92f1e76cb1f21e599ee3e70ac16cb12530987e209ae17c1"
+   },
+   "assets/examples/example.png": {
+    "sha256": "da63adc389d1b7cfb06e22a13f08d7090343065c4c48258b2af2c4630ab80124"
+   },
+   "docs/images/banner.png": {
+    "sha256": "9e8983cdf7da3b028db68406f402e6d3992695a4019ea782cf54a71472157a06"
+   },
+   "docs/images/card.svg": {
+    "sha256": "95b037e9083a7f8e334c718bc2349c37a003b38547d165ab59841bdb6f6c20fa"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC customer success PDFs (account profiles, health scorecards, QBRs, renewal and expansion briefs).",
+  "icon_sha256": "7769fbbe5aafcf5ba722ac0d26bfbc41fe77e510dca5f2dc3cda6ff0d0bd1b8e",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "bf9d225819effe00672545066fb403a2ce5c2e7e8d9c6ed44f62d87c35abc469",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-customer-success-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "customer-success",
+   "pdf-generator",
+   "renewal"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 146514,
+   "chips": [
+    {
+     "box": [
+      520,
+      235.7,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      235.7,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      235.7,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248476251,
+   "scale": 2,
+   "sha256": "9e8983cdf7da3b028db68406f402e6d3992695a4019ea782cf54a71472157a06"
+  },
+  "card.svg": {
+   "bytes": 32119,
+   "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+   "repository_id": 1248476251,
+   "sha256": "95b037e9083a7f8e334c718bc2349c37a003b38547d165ab59841bdb6f6c20fa"
+  }
+ },
+ "provenance": {
+  "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+  "first_run_at": "2026-12-28T23:05:54Z",
+  "last_changed_at": "2026-12-28T23:05:54Z",
+  "last_run_at": "2026-12-28T23:05:54Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-customer-success-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
