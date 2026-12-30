@@ -27,7 +27,7 @@
 
 ---
 
-A CompleteTech LLC Codex skill for creating customer success and account management artifacts for agentic development clients.
+A CompleteTech LLC agent skill for creating customer success and account management artifacts for agentic development clients.
 
 ## About
 
@@ -91,7 +91,8 @@ flowchart LR
 - `assets/examples/` - example Markdown, PDF, PNG, and DOCX files.
 - `assets/diagrams/workflow.mmd` - workflow diagram source.
 - `assets/logo.png` and `assets/logo-dark.png` - CompleteTech LLC logos used in documents and repository materials.
-- `agents/openai.yaml` - agent display name, short description, and default prompt.
+- `agents/openai.yaml` - Codex display name, short description, default prompt, and explicit-invocation policy (`allow_implicit_invocation: false`).
+- [`agents/README.md`](agents/README.md) - Codex invocation policy, explicit activation with `$agentic-customer-success-skill`, and guidance for other harnesses.
 - `ONBOARDING.md`, `QUALITY.md`, `CLAW_HUB_PUBLISHING.md`, `BRANDING.md`, `BRAND_ASSETS.md`, and `CONTRIBUTING.md` - setup, quality checks, ClawHub publishing, branding, brand assets, and contribution guidance.
 
 ## Quick Start
