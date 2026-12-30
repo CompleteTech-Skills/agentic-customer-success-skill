@@ -31,12 +31,35 @@ TEXT_SUFFIXES = {
     ".md", ".mmd", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".yaml", ".yml",
 }
 SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore"}
+# Filename exclusion patterns for private/local inputs skipped before reading and excluded from bundles.
+PRIVATE_INPUT_PATTERNS = (
+    ".env",
+    ".env.*",
+    "secrets.json",
+    "*_secret.ini",
+    "*_local.ini",
+)
+REQUIRED_CLAWHUBIGNORE_PATTERNS = (
+    "*.png",
+    "*.pdf",
+    "*.docx",
+    "*.ttf",
+    "preview/",
+    "output/",
+    *PRIVATE_INPUT_PATTERNS,
+    "*.tmp",
+)
 DEFAULT_CLAWHUBIGNORE_PATTERNS = [
     "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ipynb", "*.ttf", "*.otf", "*.woff", "*.woff2",
     "preview/", "output/", "__pycache__/", "*.py[cod]", "*$py.class", ".mypy_cache/", ".pytest_cache/", ".ruff_cache/",
-    ".venv/", "venv/", "env/", "ENV/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini", "*.tmp",
+    ".venv/", "venv/", "env/", "ENV/", *PRIVATE_INPUT_PATTERNS, "*.tmp",
+    "scripts/validate_quality.py",
     ".DS_Store", "Thumbs.db", "desktop.ini",
 ]
+
+
+def is_private_input(rel: str) -> bool:
+    return ignored(rel, list(PRIVATE_INPUT_PATTERNS))
 
 
 def iter_files(*suffixes: str) -> list[Path]:
@@ -44,7 +67,10 @@ def iter_files(*suffixes: str) -> list[Path]:
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+        rel = path.relative_to(ROOT).as_posix()
+        if any(part in SKIP_DIRS for part in Path(rel).parts):
+            continue
+        if is_private_input(rel):
             continue
         if path.suffix in suffixes:
             files.append(path)
@@ -260,7 +286,7 @@ def validate_clawhub_bundle() -> None:
         assert_dependency(openclaw, "pyyaml")
 
     patterns = ignore_patterns()
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", ".env", "*.tmp"]:
+    for required_pattern in REQUIRED_CLAWHUBIGNORE_PATTERNS:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
     candidate_files = publish_candidate_files(patterns)
