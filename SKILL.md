@@ -6,7 +6,7 @@ version: 1.0.2
 metadata:
   openclaw:
     skillKey: agentic-customer-success-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-customer-success-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-customer-success-skill
     requires:
       bins:
         - python3

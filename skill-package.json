@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-customer-success-skill",
+  "repository": "CompleteTech-Skills/agentic-customer-success-skill",
   "skill_name": "agentic-customer-success-skill",
   "kind": "catalog-renderer",
   "entrypoints": ["scripts/render_customer_success.py", "scripts/render_pdf.py"],
