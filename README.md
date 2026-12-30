@@ -36,13 +36,13 @@ Part of the CompleteTech LLC agentic services skill library. This skill keeps po
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-customer-success-skill`
-- Version-ready metadata: `1.0.2`
+- Version: `1.0.2` (in `SKILL.md`)
 - Homepage: https://github.com/CompleteTech-Skills/agentic-customer-success-skill
 - README: https://github.com/CompleteTech-Skills/agentic-customer-success-skill#readme
 - Runtime binaries: `python3`
 - Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==13.0.0`)
 - Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `customer-success`, `account-management`, `renewal`, `pdf`, `pdf-generator`
-- License: repository code, templates, and documentation use MIT; published by CompleteTech on ClawHub.
+- License: repository code, templates, and documentation use MIT; the repository is prepared for ClawHub publishing, not yet published (see `CLAW_HUB_PUBLISHING.md`).
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
 
 ## Workflow Diagram
@@ -76,19 +76,30 @@ flowchart LR
 
 ## Contents
 
-- `SKILL.md` - operating instructions and artifact-selection guide.
+- `SKILL.md` - operating instructions, artifact-selection guide, and activation metadata.
 - `references/customer-success-catalog.md` - reusable customer success artifact templates.
 - `references/use-case-decision-table.md` - quick guide for choosing the right artifact.
 - `references/customer-success-lifecycle.md` - flow from first contact through delivery, launch, renewal, expansion, or offboarding.
 - `references/customer-success-positioning.md` - CompleteTech LLC language, contact routing, and guardrails.
-- `references/template-index.json` - machine-readable artifact metadata.
+- `references/template-index.json` - machine-readable metadata for the 20 artifact templates.
 - `scripts/render_customer_success.py` - deterministic artifact listing and rendering helper.
 - `scripts/render_pdf.py` - branded CompleteTech PDF generator (Markdown -> PDF + optional PNG preview).
-- `requirements.txt` - Python dependencies for branded PDF rendering.
+- `scripts/validate_package.py` - read-only checkout check; it runs no generator.
+- `scripts/validate_quality.py` - the full quality checks (see `QUALITY.md`); `.github/workflows/quality.yml` runs it on push and pull request.
+- `tests/test_package_contract.py` - unit tests for the package checks.
+- `requirements.txt` - pinned Python dependencies for branded PDF rendering and optional PNG previews.
+- `assets/examples/` - example Markdown, PDF, PNG, and DOCX files.
+- `assets/diagrams/workflow.mmd` - workflow diagram source.
+- `assets/logo.png` and `assets/logo-dark.png` - CompleteTech LLC logos used in documents and repository materials.
+- `agents/openai.yaml` - agent display name, short description, and default prompt.
+- `ONBOARDING.md`, `QUALITY.md`, `CLAW_HUB_PUBLISHING.md`, `BRANDING.md`, `BRAND_ASSETS.md`, and `CONTRIBUTING.md` - setup, quality checks, ClawHub publishing, branding, brand assets, and contribution guidance.
 
 ## Quick Start
 
+Use Python 3.12, the CI baseline. Install the pinned packages, list the templates, and render one:
+
 ```bash
+python3 -m pip install -r requirements.txt
 python3 scripts/render_customer_success.py --list
 python3 scripts/render_customer_success.py \
   --template client-account-profile \
@@ -96,31 +107,42 @@ python3 scripts/render_customer_success.py \
   --var workflow="support triage agent"
 ```
 
+The renderer prints the filled Markdown. Unless you pass `--no-pdf`, it also writes a branded PDF to `output/client-account-profile.pdf`. Without reportlab it prints `[skip PDF]` and still exits with status 0. Placeholders you do not fill stay in braces, such as `{prepared_by}`.
+
 Rendered artifacts are drafts. Replace placeholders with verified account, contact, communication, delivery, support, renewal, and approval facts before use.
+
+To check the checkout without running a generator:
+
+```bash
+python3 scripts/validate_package.py
+python3 -m unittest discover -s tests -p test_package_contract.py -v
+```
 
 ## Example
 
-![Client Health Scorecard & QBR Summary preview](assets/examples/example.png)
+Preview: [Client Health Scorecard & QBR Summary](assets/examples/example.png) (PNG, about 500 KB).
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
 **Internal account artifact: Northwind Trading Co. health scorecard & QBR**
 
 - Health scorecard across engagement, product fit, adoption, commercial, and risk.
-- Verified contact routing (sponsor, legal, billing) with a security contact still TBD.
+- Verified contact routing (sponsor, legal, billing), with the security contact awaiting confirmation.
 - Open commitments, follow-ups, and an expansion signal for a returns workflow.
 - Internal artifact only — not public proof.
 
-Generate it in one command (branded PDF + Markdown, like the contract skill):
+To render a new draft of the same template in one command (branded PDF, Markdown, and PNG preview):
 
 ```bash
 pip install -r requirements.txt
 python3 scripts/render_customer_success.py --template client-health-scorecard \
-  --out assets/examples/example.pdf --png assets/examples/example.png \
-  --markdown-out assets/examples/example.md \
+  --out output/client-health-scorecard.pdf --png output/client-health-scorecard.png \
+  --markdown-out output/client-health-scorecard.md \
   --logo assets/logo.png --title "Client Health Scorecard & QBR Summary" --doc-type "CUSTOMER SUCCESS — INTERNAL" \
   --subtitle "Account: <b>Northwind Trading Co.</b>" --meta "DOCUMENT NO.=CS-2026-0051" --meta "DATE=2026-06-10"
 ```
+
+This writes new files and leaves the committed ones unchanged. The command passes no `--var` values, so the draft keeps placeholders such as `{client_name}`.
 
 The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot; pass `--var key=value` to fill template placeholders with your own facts.
 
@@ -134,7 +156,7 @@ This skill needs local filesystem access only for the documented renderer workfl
 
 ## Network Boundary
 
-This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts customer-success run metadata to an external service.
+This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts customer-success run metadata to an external service. Installing the pinned packages with pip uses the network; rendering does not.
 
 ## License
 

@@ -1,2 +1,4 @@
 for: CompleteTech-Skills/agentic-customer-success-skill
 subtitle: Account health, QBR, renewal and expansion PDFs
+chips:
+  attrs: ["Python 3.12", "No network calls", "Branded PDF"]
