@@ -15,6 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -254,6 +255,26 @@ def package_name(spec: str) -> str:
     return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
 
 
+def valid_skill_homepage(value: object) -> bool:
+    """Accept this skill's canonical GitHub URL and its legacy redirect."""
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return False
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc == "github.com"
+        and parsed.path in (
+            "/CompleteTech-Skills/agentic-customer-success-skill",
+            "/CompleteTech-LLC/agentic-customer-success-skill",
+        )
+        and not parsed.query
+        and not parsed.fragment
+    )
+
+
 def validate_clawhub_bundle() -> None:
     data = frontmatter()
     name = data.get("name")
@@ -270,7 +291,7 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
+    if not valid_skill_homepage(homepage):
         raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
