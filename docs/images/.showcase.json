@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+ "fingerprint": "3edae5791348a9d72b657cf2388a570e37d47d27fc220da3187736d6d342eb2d",
  "inputs": {
   "description": "Create branded CompleteTech LLC customer success PDFs (account profiles, health scorecards, QBRs, renewal and expansion briefs).",
   "icon_sha256": "7769fbbe5aafcf5ba722ac0d26bfbc41fe77e510dca5f2dc3cda6ff0d0bd1b8e",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "bf9d225819effe00672545066fb403a2ce5c2e7e8d9c6ed44f62d87c35abc469",
+  "override_sha256": "8d7ac6e8410140884f2e106a194feec86ccd5f4c24c57f8823d483a06c676ceb",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-customer-success-skill",
   "topics": [
@@ -70,43 +70,43 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 146514,
+   "bytes": 148874,
    "chips": [
     {
      "box": [
       520,
       235.7,
-      170.0,
+      132.7,
       38
      ],
      "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "source": "override",
+     "text": "Python 3.12"
     },
     {
      "box": [
-      702.0,
+      664.7,
       235.7,
-      96.1,
+      182.6,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "Python"
+     "source": "override",
+     "text": "No network calls"
     },
     {
      "box": [
-      810.1,
+      859.3,
       235.7,
-      63.6,
+      148.1,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "Branded PDF"
     }
    ],
-   "fingerprint": "c60216f47b9cbf8b7bfb9dfbb77dc2a7e573e7ca1941d53e84e823577312cdca",
+   "fingerprint": "3edae5791348a9d72b657cf2388a570e37d47d27fc220da3187736d6d342eb2d",
    "icon_source": "repo",
    "px": [
     2560,
@@ -114,7 +114,7 @@
    ],
    "repository_id": 1248476251,
    "scale": 2,
-   "sha256": "9e8983cdf7da3b028db68406f402e6d3992695a4019ea782cf54a71472157a06"
+   "sha256": "6fd1387b193b9170afc6348a1054c2ae244d1ea05f324f0b361934b3b2f9bca8"
   },
   "card.svg": {
    "bytes": 32119,
